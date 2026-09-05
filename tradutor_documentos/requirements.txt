@@ -1,0 +1,9 @@
+deep-translator
+python-docx
+pypdf
+openpyxl
+python-pptx
+striprtf
+odfpy
+Pillow
+pytesseract
