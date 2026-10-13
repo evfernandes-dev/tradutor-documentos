@@ -1,10 +1,12 @@
-[README.md](https://github.com/user-attachments/files/31859417/README.md)
+
+[README.md](https://github.com/user-attachments/files/31859417/README.md)  
 [requirements.txt](https://github.com/user-attachments/files/31859418/requirements.txt)
-# Tradutor de Documentos
 
-Projeto simples para iniciantes, desenvolvido em Python.
+# Document Translator
 
-## Formatos aceitos
+A simple document translation project developed in Python, designed for beginners.
+
+## Supported File Formats
 
 - TXT
 - PDF
@@ -20,138 +22,145 @@ Projeto simples para iniciantes, desenvolvido em Python.
 - JPEG
 - PNG
 
-## Primeiro uso no Windows
+## First-Time Setup on Windows
 
-### Forma mais fácil
+### Easiest Method
 
-Dê dois cliques em:
+Double-click the following file:
 
 ```text
 CONFIGURAR_PROJETO.bat
 ```
 
-Ele irá:
+This script will automatically:
 
-1. Criar o ambiente virtual `.venv`
-2. Atualizar o pip
-3. Instalar todas as bibliotecas
-4. Testar as importações
+1. Create the `.venv` virtual environment
+2. Upgrade pip
+3. Install all required dependencies
+4. Test the library imports
 
-Depois feche e abra o VS Code novamente.
+Once the setup is complete, close and reopen VS Code.
 
-Para executar o programa, dê dois cliques em:
+To launch the application, double-click:
 
 ```text
 ABRIR_TRADUTOR.bat
 ```
 
-ou execute no terminal do VS Code:
+Alternatively, run the following command in the VS Code terminal:
 
 ```bash
 .venv\Scripts\python.exe main.py
 ```
 
-## Se o VS Code continuar mostrando linhas amarelas
+## Fixing Yellow Warning Lines in VS Code
 
-Pressione:
+If VS Code continues displaying yellow warning lines, press:
 
 ```text
 Ctrl + Shift + P
 ```
 
-Digite:
+Search for:
 
 ```text
 Python: Select Interpreter
 ```
 
-Escolha:
+Select:
 
 ```text
 .venv\Scripts\python.exe
 ```
 
-Depois aguarde alguns segundos para o Pylance atualizar.
+Wait a few seconds for Pylance to refresh.
 
-## Instalação manual
+## Manual Installation
+
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
+Activate the virtual environment:
+
 ```bash
 .venv\Scripts\activate
 ```
+
+Upgrade pip:
 
 ```bash
 python -m pip install --upgrade pip
 ```
 
+Install the required dependencies:
+
 ```bash
 pip install -r requirements.txt
 ```
+
+Run the application:
 
 ```bash
 python main.py
 ```
 
-## OCR para JPG e PNG
+## OCR Support for JPG and PNG
 
-Para reconhecer texto dentro de imagens, também é necessário instalar o
-Tesseract OCR no Windows.
+To extract and recognize text from images, Tesseract OCR must also be installed on Windows.
 
-Leia:
+For installation instructions, see:
 
 ```text
 TESSERACT_WINDOWS.md
 ```
 
-O caminho padrão esperado é:
+The expected default installation path is:
 
 ```text
 C:\Program Files\Tesseract-OCR\tesseract.exe
 ```
 
-## Banco de dados
+## Database
 
-O banco:
+The application automatically creates a local SQLite database:
 
 ```text
 traducoes.db
 ```
 
-é criado automaticamente.
+The translation history stores:
 
-O histórico salva:
+- File name
+- File extension
+- Source language
+- Target language
+- Original text
+- Translated text
+- Translation date
 
-- arquivo
-- extensão
-- idioma original
-- idioma de destino
-- texto original
-- texto traduzido
-- data da tradução
+## Python Dependencies
 
-## Dependências Python
-
-As bibliotecas estão no arquivo:
+All required Python libraries are listed in:
 
 ```text
 requirements.txt
 ```
 
-Não instale `sqlite3` nem `tkinter` pelo pip. Eles fazem parte do Python
-normalmente usado no Windows.
+There is no need to install `sqlite3` or `tkinter` using pip, as they are typically included with standard Python installations on Windows.
+
+## User Interface
+
+The application features a simple and beginner-friendly interface, including:
+
+- File selection
+- Source and target language selection
+- Translation button
+- Side-by-side original and translated text
+- Save translation button
+- Translation history
+- Clean and intuitive design without unnecessary technical information
 
 
-## Interface
-
-A interface foi mantida simples para um projeto de iniciante, com:
-
-- seleção de arquivo
-- escolha do idioma
-- botão de tradução
-- texto original e traduzido lado a lado
-- botão para salvar
-- histórico de traduções
-- visual limpo e sem informações técnicas desnecessárias na tela
