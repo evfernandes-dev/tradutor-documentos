@@ -1,155 +1,45 @@
-# Tradutor de Documentos
+# Document Translator - source folder
 
-Projeto simples para iniciantes, desenvolvido em Python.
+This folder contains the application source code. The full documentation is in the
+[repository root README](../README.md).
 
-## Formatos aceitos
+## Files
 
-- TXT
-- PDF
-- DOCX
-- ODT
-- RTF
-- XLSX
-- CSV
-- PPTX
-- ODS
-- ODP
-- JPG
-- JPEG
-- PNG
+- `main.py` — application entry point (GUI, translation and history).
+- `requirements.txt` — Python dependencies.
+- `schema.sql` — reference SQL for the SQLite `traducoes` table.
+- `traducoes_salvas/` — folder where translated files are saved.
 
-## Primeiro uso no Windows
+## Quick start
 
-### Forma mais fácil
+Run these commands from this folder:
 
-Dê dois cliques em:
-
-```text
-CONFIGURAR_PROJETO.bat
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python main.py
 ```
 
-Ele irá:
-
-1. Criar o ambiente virtual `.venv`
-2. Atualizar o pip
-3. Instalar todas as bibliotecas
-4. Testar as importações
-
-Depois feche e abra o VS Code novamente.
-
-Para executar o programa, dê dois cliques em:
-
-```text
-ABRIR_TRADUTOR.bat
-```
-
-ou execute no terminal do VS Code:
+If you prefer not to activate the environment:
 
 ```bash
 .venv\Scripts\python.exe main.py
 ```
 
-## Se o VS Code continuar mostrando linhas amarelas
+## OCR (JPG and PNG)
 
-Pressione:
-
-```text
-Ctrl + Shift + P
-```
-
-Digite:
-
-```text
-Python: Select Interpreter
-```
-
-Escolha:
-
-```text
-.venv\Scripts\python.exe
-```
-
-Depois aguarde alguns segundos para o Pylance atualizar.
-
-## Instalação manual
-
-```bash
-python -m venv .venv
-```
-
-```bash
-.venv\Scripts\activate
-```
-
-```bash
-python -m pip install --upgrade pip
-```
-
-```bash
-pip install -r requirements.txt
-```
-
-```bash
-python main.py
-```
-
-## OCR para JPG e PNG
-
-Para reconhecer texto dentro de imagens, também é necessário instalar o
-Tesseract OCR no Windows.
-
-Leia:
-
-```text
-TESSERACT_WINDOWS.md
-```
-
-O caminho padrão esperado é:
+To translate text inside images, Tesseract OCR must be installed on Windows. The
+application looks for it automatically at:
 
 ```text
 C:\Program Files\Tesseract-OCR\tesseract.exe
+C:\Program Files (x86)\Tesseract-OCR\tesseract.exe
 ```
 
-## Banco de dados
+## Database
 
-O banco:
-
-```text
-traducoes.db
-```
-
-é criado automaticamente.
-
-O histórico salva:
-
-- arquivo
-- extensão
-- idioma original
-- idioma de destino
-- texto original
-- texto traduzido
-- data da tradução
-
-## Dependências Python
-
-As bibliotecas estão no arquivo:
-
-```text
-requirements.txt
-```
-
-Não instale `sqlite3` nem `tkinter` pelo pip. Eles fazem parte do Python
-normalmente usado no Windows.
-
-
-## Interface
-
-A interface foi mantida simples para um projeto de iniciante, com:
-
-- seleção de arquivo
-- escolha do idioma
-- botão de tradução
-- texto original e traduzido lado a lado
-- botão para salvar
-- histórico de traduções
-- visual limpo e sem informações técnicas desnecessárias na tela
+The application creates a local SQLite database, `traducoes.db`, in this folder. It
+stores the translation history (file name, extension, languages, original and
+translated text, and date).

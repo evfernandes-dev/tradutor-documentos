@@ -1,12 +1,12 @@
-
-[README.md](https://github.com/user-attachments/files/31859417/README.md)  
-[requirements.txt](https://github.com/user-attachments/files/31859418/requirements.txt)
-
 # Document Translator
 
-A simple document translation project developed in Python, designed for beginners.
+A simple document translation project developed in **Python**, designed for beginners.
 
-## Supported File Formats
+The application lets you pick a file, choose the source and target languages, translate the content, and save the result. Translations are stored in a local history.
+
+---
+
+## Supported file formats
 
 - TXT
 - PDF
@@ -22,52 +22,51 @@ A simple document translation project developed in Python, designed for beginner
 - JPEG
 - PNG
 
-## First-Time Setup on Windows
+---
 
-### Easiest Method
-
-Double-click the following file:
+## Project structure
 
 ```text
-CONFIGURAR_PROJETO.bat
+tradutor-documentos/
+├── tradutor_documentos/
+│   ├── main.py              # Application entry point
+│   ├── requirements.txt     # Python dependencies
+│   ├── schema.sql           # Reference SQL for the history table (SQLite)
+│   ├── traducoes_salvas/    # Saved translations
+│   └── README.md            # Short quick-start for the source folder
+└── README.md                # This documentation
 ```
 
-This script will automatically:
+---
 
-1. Create the `.venv` virtual environment
-2. Upgrade pip
-3. Install all required dependencies
-4. Test the library imports
+## Requirements
 
-Once the setup is complete, close and reopen VS Code.
+- Python 3 (with `tkinter` and `sqlite3`, which are included in the standard Windows installation).
+- Tesseract OCR, only if you want to translate text inside images (JPG, JPEG, PNG). See [OCR support](#ocr-support-for-jpg-and-png).
 
-To launch the application, double-click:
+---
 
-```text
-ABRIR_TRADUTOR.bat
+## Setup and run
+
+Open a terminal in the `tradutor_documentos` folder (where `main.py` lives) and run:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python main.py
 ```
 
-Alternatively, run the following command in the VS Code terminal:
+If you prefer, you can run the interpreter directly without activating the environment:
 
 ```bash
 .venv\Scripts\python.exe main.py
 ```
 
-## Fixing Yellow Warning Lines in VS Code
+### If VS Code shows yellow warning lines
 
-If VS Code continues displaying yellow warning lines, press:
-
-```text
-Ctrl + Shift + P
-```
-
-Search for:
-
-```text
-Python: Select Interpreter
-```
-
-Select:
+Press `Ctrl + Shift + P`, search for `Python: Select Interpreter`, and choose:
 
 ```text
 .venv\Scripts\python.exe
@@ -75,92 +74,67 @@ Select:
 
 Wait a few seconds for Pylance to refresh.
 
-## Manual Installation
+---
 
-Create a virtual environment:
-
-```bash
-python -m venv .venv
-```
-
-Activate the virtual environment:
-
-```bash
-.venv\Scripts\activate
-```
-
-Upgrade pip:
-
-```bash
-python -m pip install --upgrade pip
-```
-
-Install the required dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the application:
-
-```bash
-python main.py
-```
-
-## OCR Support for JPG and PNG
+## OCR support for JPG and PNG
 
 To extract and recognize text from images, Tesseract OCR must also be installed on Windows.
 
-For installation instructions, see:
-
-```text
-TESSERACT_WINDOWS.md
-```
-
-The expected default installation path is:
+The application looks for the executable automatically. The expected default installation paths are:
 
 ```text
 C:\Program Files\Tesseract-OCR\tesseract.exe
+C:\Program Files (x86)\Tesseract-OCR\tesseract.exe
 ```
+
+If Tesseract is not installed (or not in one of those paths), image translation will not work.
+
+---
 
 ## Database
 
-The application automatically creates a local SQLite database:
-
-```text
-traducoes.db
-```
+The application automatically creates a local SQLite database, `traducoes.db`, next to `main.py`. The `schema.sql` file documents the `traducoes` table used for the history.
 
 The translation history stores:
 
-- File name
-- File extension
-- Source language
-- Target language
-- Original text
-- Translated text
-- Translation date
+- file name
+- file extension
+- source language
+- target language
+- original text
+- translated text
+- translation date
 
-## Python Dependencies
+You do not need to install `sqlite3` or `tkinter` with pip; they are part of the standard Windows Python installation.
 
-All required Python libraries are listed in:
+---
+
+## Python dependencies
+
+All required libraries are listed in `requirements.txt`:
 
 ```text
-requirements.txt
+deep-translator
+python-docx
+pypdf
+openpyxl
+python-pptx
+striprtf
+odfpy
+Pillow
+pytesseract
 ```
 
-There is no need to install `sqlite3` or `tkinter` using pip, as they are typically included with standard Python installations on Windows.
+---
 
-## User Interface
+## User interface
 
-The application features a simple and beginner-friendly interface, including:
+The application has a simple, beginner-friendly interface with:
 
-- File selection
-- Source and target language selection
-- Translation button
-- Side-by-side original and translated text
-- Save translation button
-- Translation history
-- Clean and intuitive design without unnecessary technical information
-
-
+- file selection
+- source and target language selection
+- translation button
+- side-by-side original and translated text
+- save translation button
+- translation history
+- a clean layout without unnecessary technical information
