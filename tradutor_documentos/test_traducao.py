@@ -25,6 +25,12 @@ class TraducaoTest(unittest.TestCase):
                 dividir_texto("texto", limite)
 
     @patch("traducao.GoogleTranslator")
+    def test_preserva_simbolos_sem_enviar_para_traducao(self, modelo):
+        texto = "---\n...!"
+        self.assertEqual(traduzir_texto(texto, "pt", "en"), texto)
+        modelo.return_value.translate.assert_not_called()
+
+    @patch("traducao.GoogleTranslator")
     def test_traducao_mantem_separadores(self, modelo):
         traduzir = modelo.return_value.translate
         traduzir.side_effect = str.upper

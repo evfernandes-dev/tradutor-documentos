@@ -35,7 +35,7 @@ def traduzir_texto(texto, idioma_origem, idioma_destino):
     resultado = []
     for parte in dividir_texto(texto):
         conteudo = parte.strip()
-        if conteudo:
+        if any(c.isalnum() for c in conteudo):
             traducao = tradutor.translate(conteudo)
             parte = parte.replace(conteudo, traducao, 1)
         resultado.append(parte)
