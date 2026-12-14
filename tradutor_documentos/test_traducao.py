@@ -10,3 +10,11 @@ class TraducaoTest(unittest.TestCase):
         self.assertEqual(dividir_texto("Oi! Depois", 3)[0], "Oi!")
         self.assertEqual(dividir_texto("um dois três", 6)[0], "um ")
         self.assertEqual(dividir_texto("abcdefgh", 3), ["abc", "def", "gh"])
+
+    def test_preserva_todo_o_texto(self):
+        for texto in ["", "   ", "\nAção.\r\n\tOlá!  Fim?", "1.25 kg", "x" * 3001]:
+            for limite in (1, 3, 7, 3000):
+                with self.subTest(limite=limite, tamanho=len(texto)):
+                    partes = dividir_texto(texto, limite)
+                    self.assertEqual("".join(partes), texto)
+                    self.assertTrue(all(0 < len(p) <= limite for p in partes))
