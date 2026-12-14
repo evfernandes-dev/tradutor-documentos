@@ -18,3 +18,16 @@ class TraducaoTest(unittest.TestCase):
                     partes = dividir_texto(texto, limite)
                     self.assertEqual("".join(partes), texto)
                     self.assertTrue(all(0 < len(p) <= limite for p in partes))
+
+    def test_limite_invalido(self):
+        for limite in (0, -1):
+            with self.assertRaises(ValueError):
+                dividir_texto("texto", limite)
+
+    @patch("traducao.GoogleTranslator")
+    def test_traducao_mantem_separadores(self, modelo):
+        traduzir = modelo.return_value.translate
+        traduzir.side_effect = str.upper
+        texto = "oi!" + " " * 3100 + "\n\tfim "
+        self.assertEqual(traduzir_texto(texto, "pt", "en"), texto.upper())
+        self.assertEqual(traduzir.call_count, 2)
