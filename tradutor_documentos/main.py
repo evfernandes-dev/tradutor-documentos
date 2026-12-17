@@ -7,7 +7,6 @@ from tkinter import filedialog, messagebox, ttk
 
 import pytesseract
 from PIL import Image
-from deep_translator import GoogleTranslator
 from docx import Document
 from openpyxl import load_workbook
 from odf import text as odf_text, teletype
@@ -15,6 +14,8 @@ from odf.opendocument import load as load_odf
 from pptx import Presentation
 from pypdf import PdfReader
 from striprtf.striprtf import rtf_to_text
+
+from traducao import traduzir_texto
 
 
 # =========================================================
@@ -322,38 +323,6 @@ def ler_documento(caminho):
     raise ValueError(
         f"O formato {extensao} não é suportado."
     )
-
-
-# =========================================================
-# TRADUÇÃO
-# =========================================================
-
-def dividir_texto(texto, tamanho=3000):
-    partes = []
-
-    for inicio in range(0, len(texto), tamanho):
-        parte = texto[inicio:inicio + tamanho]
-
-        if parte.strip():
-            partes.append(parte)
-
-    return partes
-
-
-def traduzir_texto(texto, idioma_origem, idioma_destino):
-    partes = dividir_texto(texto)
-    resultado = []
-
-    for parte in partes:
-        tradutor = GoogleTranslator(
-            source=idioma_origem,
-            target=idioma_destino,
-        )
-
-        traducao = tradutor.translate(parte)
-        resultado.append(traducao)
-
-    return "\n\n".join(resultado)
 
 
 # =========================================================
