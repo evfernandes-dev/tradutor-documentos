@@ -956,11 +956,7 @@ tk.Label(
 campo_destino = ttk.Combobox(
     frame_destino,
     values=[
-        "Português",
-        "Inglês",
-        "Espanhol",
-        "Francês",
-        "Alemão",
+        idioma for idioma in IDIOMAS if idioma != "Detectar automaticamente"
     ],
     state="readonly",
     width=27,
