@@ -376,8 +376,7 @@ def escolher_arquivo():
         filetypes=[
             (
                 "Arquivos suportados",
-                "*.txt *.pdf *.docx *.odt *.rtf *.xlsx *.csv "
-                "*.pptx *.ods *.odp *.jpg *.jpeg *.png",
+                " ".join(f"*{formato}" for formato in FORMATOS_SUPORTADOS),
             ),
             ("PDF", "*.pdf"),
             ("Word", "*.docx"),
